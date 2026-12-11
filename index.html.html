@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduCenter Qabul & Guruhlar (P10)</title>
+  <style>
+    :root {
+      --bg: #f3f6f4;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --primary: #14532d;
+      --primary-btn: #16a34a;
+      --primary-btn-hover: #15803d;
+      --accent: #0284c7;
+      --ok-bg: #dcfce7;
+      --ok-border: #86efac;
+      --ok-text: #14532d;
+      --err-bg: #fee2e2;
+      --err-border: #fca5a5;
+      --err-text: #7f1d1d;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .topbar {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 16px 0;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+    }
+
+    .topbar__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand__badge {
+      background: #22c55e;
+      color: #052e16;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    .brand__title {
+      margin: 0;
+      font-size: 20px;
+    }
+
+    .brand__sub {
+      margin: 2px 0 0;
+      font-size: 13px;
+      opacity: 0.9;
+    }
+
+    .chip {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      padding-top: 24px;
+      padding-bottom: 36px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .card__head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .card__title {
+      margin: 0;
+      font-size: 17px;
+      color: var(--primary);
+    }
+
+    .card__desc {
+      margin: 12px 0 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .tag {
+      background: #eef2ff;
+      color: #3730a3;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .form {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 14px;
+      border: 1px solid #94a3b8;
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--ink);
+    }
+
+    .field input:focus,
+    .field select:focus {
+      outline: 2px solid rgba(22, 163, 74, 0.35);
+      border-color: var(--primary-btn);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.05s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn--primary {
+      background: var(--primary-btn);
+      color: #ffffff;
+    }
+
+    .btn--primary:hover {
+      background: var(--primary-btn-hover);
+    }
+
+    .btn--accent {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn--secondary {
+      background: #e2e8f0;
+      color: var(--ink);
+    }
+
+    .btn--ghost {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: #334155;
+    }
+
+    .btn--sm {
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+
+    .status {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 2px solid transparent;
+    }
+
+    .status.hidden {
+      display: none;
+    }
+
+    .status--ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .status--err {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+
+    .status__title {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .status__line {
+      margin: 4px 0;
+      font-size: 13px;
+    }
+
+    .status__actions {
+      margin-top: 12px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .table th,
+    .table td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .table th {
+      background: var(--surface-soft);
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .badge--open {
+      background: var(--ok-bg);
+      color: #166534;
+    }
+
+    .badge--full {
+      background: var(--err-bg);
+      color: #991b1b;
+    }
+
+    .log-box {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .log-box__title {
+      margin: 0 0 8px;
+      font-size: 14px;
+      color: #334155;
+    }
+
+    .log-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .log-list li {
+      margin-bottom: 4px;
+    }
+
+    @media (max-width: 860px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <div class="brand">
+        <span class="brand__badge">P10</span>
+        <div>
+          <h1 class="brand__title">EduCenter Qabul & Guruhlar</h1>
+          <p class="brand__sub">DIK1305 • Kursga yozilish va guruh sig‘imi prototipi</p>
+        </div>
+      </div>
+      <span class="chip">SWE 102 • Prototip</span>
+    </div>
+  </header>
+
+  <main class="container grid">
+    <section class="card" aria-labelledby="e01-title">
+      <div class="card__head">
+        <h2 id="e01-title" class="card__title">E01 / Kurs va guruhga yozilish</h2>
+        <span class="tag">Ro‘yxatdan o‘tish</span>
+      </div>
+
+      <form id="enrollForm" class="form" novalidate>
+        <div class="field">
+          <label for="studentName">O‘quvchi F.I.Sh.</label>
+          <input
+            id="studentName"
+            name="studentName"
+            type="text"
+            placeholder="Masalan: Azizbek Karimov"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="studentPhone">Telefon raqami</label>
+          <input
+            id="studentPhone"
+            name="studentPhone"
+            type="tel"
+            placeholder="+998901234567"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="groupSelect">Kurs va guruhni tanlang</label>
+          <select id="groupSelect" name="groupSelect"></select>
+        </div>
+
+        <button type="submit" class="btn btn--primary">Kursga yozilish</button>
+      </form>
+
+      <div id="statusBox" class="status hidden" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="card" aria-labelledby="e04-title">
+      <div class="card__head">
+        <h2 id="e04-title" class="card__title">E04 / Admin: Guruhlar va sig‘im</h2>
+        <button id="resetBtn" type="button" class="btn btn--ghost btn--sm">
+          Qayta tiklash
+        </button>
+      </div>
+      <p class="card__desc">
+        Guruh sig‘imi va band o‘rinlarning jonli holati (maksimal sig‘im: 5 o‘rin).
+      </p>
+
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Guruh</th>
+              <th>Vaqt</th>
+              <th>Joy</th>
+              <th>Holat</th>
+            </tr>
+          </thead>
+          <tbody id="groupsTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="log-box">
+        <h3 class="log-box__title">So‘nggi arizalar jurnali</h3>
+        <ul id="logList" class="log-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const INITIAL_GROUPS = [
+      { id: "fe-1", name: "Frontend #1 (React)", schedule: "Dush-Chor-Jum 09:00", capacity: 5, enrolled: 5 },
+      { id: "fe-2", name: "Frontend #2 (React)", schedule: "Sesh-Pay-Shan 14:00", capacity: 5, enrolled: 3 },
+      { id: "py-1", name: "Python #1 (Backend)", schedule: "Dush-Chor-Jum 16:00", capacity: 5, enrolled: 2 }
+    ];
+
+    let groups = structuredClone(INITIAL_GROUPS);
+    let logs = [
+      "Tizim ishga tushdi: 3 ta guruh yuklandi."
+    ];
+
+    const form = document.getElementById("enrollForm");
+    const nameInput = document.getElementById("studentName");
+    const phoneInput = document.getElementById("studentPhone");
+    const groupSelect = document.getElementById("groupSelect");
+    const statusBox = document.getElementById("statusBox");
+    const groupsTableBody = document.getElementById("groupsTableBody");
+    const logList = document.getElementById("logList");
+    const resetBtn = document.getElementById("resetBtn");
+
+    function renderSelect(selectedId) {
+      const currentVal = selectedId || groupSelect.value || groups[0].id;
+      groupSelect.innerHTML = groups
+        .map((g) => {
+          const free = g.capacity - g.enrolled;
+          const info = free > 0 ? `[${free} ta bo‘sh joy]` : `[TO‘LA ${g.enrolled}/${g.capacity}]`;
+          const selected = g.id === currentVal ? "selected" : "";
+          return `<option value="${g.id}" ${selected}>${g.name} — ${g.schedule} ${info}</option>`;
+        })
+        .join("");
+    }
+
+    function renderTable() {
+      groupsTableBody.innerHTML = groups
+        .map((g) => {
+          const isFull = g.enrolled >= g.capacity;
+          const badgeClass = isFull ? "badge--full" : "badge--open";
+          const badgeText = isFull ? "To‘la" : "Bo‘sh";
+          return `
+            <tr>
+              <td><strong>${g.name}</strong></td>
+              <td>${g.schedule}</td>
+              <td><strong>${g.enrolled}/${g.capacity}</strong></td>
+              <td><span class="badge ${badgeClass}">${badgeText}</span></td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    function renderLogs() {
+      logList.innerHTML = logs.slice(0, 5).map((item) => `<li>${item}</li>`).join("");
+    }
+
+    function showAccepted(studentName, phone, group) {
+      statusBox.className = "status status--ok";
+      statusBox.innerHTML = `
+        <h3 class="status__title">E02 / Qabul qilindi: guruhga yozildingiz!</h3>
+        <p class="status__line"><strong>O‘quvchi:</strong> ${studentName} (${phone})</p>
+        <p class="status__line"><strong>Guruh:</strong> ${group.name} — ${group.schedule}</p>
+        <p class="status__line"><strong>Joriy to‘liqlik:</strong> ${group.enrolled}/${group.capacity} (band joy +1 ga yangilandi)</p>
+        <div class="status__actions">
+          <button type="button" id="newAppBtn" class="btn btn--secondary btn--sm">Yangi ariza</button>
+        </div>
+      `;
+      document.getElementById("newAppBtn").addEventListener("click", () => {
+        nameInput.value = "";
+        phoneInput.value = "";
+        statusBox.className = "status hidden";
+        nameInput.focus();
+      });
+    }
+
+    function showRejected(group) {
+      const alternative = groups.find((g) => g.enrolled < g.capacity);
+      const altButtonHtml = alternative
+        ? `<button type="button" id="switchGroupBtn" data-id="${alternative.id}" class="btn btn--accent btn--sm">${alternative.name} guruhiga o‘tish</button>`
+        : "";
+
+      statusBox.className = "status status--err";
+      statusBox.innerHTML = `
+        <h3 class="status__title">E03 / Rad etildi: guruh to‘lgan (${group.enrolled}/${group.capacity})</h3>
+        <p class="status__line"><strong>Sabab:</strong> ${group.name} guruhida bo‘sh o‘rin qolmagan.</p>
+        <p class="status__line"><strong>Ma’lumotlar xavfsizligi:</strong> mavjud guruh ro‘yxati o‘zgarmadi.</p>
+        <p class="status__line"><strong>Keyingi amal:</strong> bo‘sh o‘rin bor guruhga o‘ting yoki formaga qayting.</p>
+        <div class="status__actions">
+          ${altButtonHtml}
+          <button type="button" id="backFormBtn" class="btn btn--secondary btn--sm">Formaga qaytish</button>
+        </div>
+      `;
+
+      const switchBtn = document.getElementById("switchGroupBtn");
+      if (switchBtn) {
+        switchBtn.addEventListener("click", () => {
+          renderSelect(switchBtn.dataset.id);
+          statusBox.className = "status hidden";
+        });
+      }
+
+      document.getElementById("backFormBtn").addEventListener("click", () => {
+        statusBox.className = "status hidden";
+      });
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const studentName = nameInput.value.trim();
+      const phone = phoneInput.value.trim();
+      const selectedGroup = groups.find((g) => g.id === groupSelect.value);
+
+      if (!studentName || !phone) {
+        statusBox.className = "status status--err";
+        statusBox.innerHTML = `
+          <h3 class="status__title">Ma’lumot to‘liq emas</h3>
+          <p class="status__line">Iltimos, o‘quvchi F.I.Sh. va telefon raqamini kiriting.</p>
+        `;
+        return;
+      }
+
+      if (selectedGroup.enrolled >= selectedGroup.capacity) {
+        showRejected(selectedGroup);
+        logs.unshift(`RAD ETILDI: ${studentName} -> ${selectedGroup.name} (to‘la ${selectedGroup.capacity}/${selectedGroup.capacity})`);
+        renderLogs();
+        return;
+      }
+
+      selectedGroup.enrolled += 1;
+      renderSelect(selectedGroup.id);
+      renderTable();
+      showAccepted(studentName, phone, selectedGroup);
+      logs.unshift(`QABUL: ${studentName} -> ${selectedGroup.name} (${selectedGroup.enrolled}/${selectedGroup.capacity})`);
+      renderLogs();
+    });
+
+    resetBtn.addEventListener("click", () => {
+      groups = structuredClone(INITIAL_GROUPS);
+      logs = ["Holat boshlang‘ich qiymatlarga qaytarildi."];
+      statusBox.className = "status hidden";
+      renderSelect(groups[0].id);
+      renderTable();
+      renderLogs();
+    });
+
+    renderSelect();
+    renderTable();
+    renderLogs();
+  </script>
+</body>
+</html>
